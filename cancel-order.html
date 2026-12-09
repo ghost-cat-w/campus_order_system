@@ -189,7 +189,7 @@
     confirmModal.hide();
 
       try {
-        const response = await fetch(`/orders/${targetId}/status`, {
+        const response = await fetch(`/orders/${encodeURIComponent(targetId)}/status`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ status: "已取消" })
