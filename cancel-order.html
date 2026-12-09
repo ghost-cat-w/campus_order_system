@@ -174,11 +174,22 @@
     });
 
     document.getElementById("confirmCancelBtn").addEventListener("click", async () => {
-      const targetId = currentOrder ? (currentOrder.order_id ?? currentOrder.id) : orderIdInput.value.replace(/^#/, "").trim();
-      confirmModal.hide();
+    if (!currentOrder) {
+        message.innerHTML = '<div class="alert alert-danger">請先查詢訂單。</div>';
+        return;
+    }
+
+    const targetId = Number(currentOrder.order_id ?? currentOrder.id);
+
+    if (!Number.isInteger(targetId) || targetId <= 0) {
+        message.innerHTML = '<div class="alert alert-danger">訂單資料異常，無法取消。</div>';
+        return;
+    }
+
+    confirmModal.hide();
 
       try {
-        const response = await fetch(`/orders/${encodeURIComponent(targetId)}/status`, {
+        const response = await fetch(`/orders/${targetId}/status`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ status: "已取消" })
