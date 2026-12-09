@@ -103,7 +103,7 @@
     </div>
 
     <script>
-        const API_BASE = "http://127.0.0.1:8000";
+        const API_BASE = "";
 
         // 確認是否已經登入
         if (sessionStorage.getItem("merchantLoggedIn") !== "true") {
@@ -120,7 +120,7 @@
             menuList.innerHTML = '<p class="empty">正在載入餐點...</p>';
             listMessage.textContent = "";
             try {
-                const response = await fetch(`${API_BASE}/menus`);
+                const response = await fetch(`/menus`);
                 const result = await response.json();
                 if (!response.ok) throw new Error(result.detail || "無法取得餐點資料");
 
@@ -175,7 +175,7 @@
             const menuData = { name, price, category, is_available: 1 };
 
             try {
-                const response = await fetch(`${API_BASE}/menus`, {
+                const response = await fetch(`/menus`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(menuData)
@@ -201,7 +201,7 @@
             listMessage.style.color = "#718078";
             listMessage.textContent = "正在刪除...";
             try {
-                const response = await fetch(`${API_BASE}/menus/${id}`, {
+                const response = await fetch(`/menus/${id}`, {
                     method: "DELETE"
                 });
                 const result = await response.json().catch(() => ({}));
